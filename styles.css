@@ -48,6 +48,34 @@ table tbody tr:nth-child(even){background:#fcfcfc}
   .signatures input[type="text"], .signatures input[type="date"]{width:100%; max-width:420px}
 }
 
+/* Responsive improvements for mobile */
+@media (max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .chartwrap{max-width:100%;}
+  .pending-budget{grid-template-columns:1fr}
+  .tx-form .row{flex-wrap:wrap}
+  .tx-form label{flex:1 1 220px}
+  .tx-form .actions{flex-wrap:wrap}
+  .actions button{min-width:120px}
+}
+
+@media (max-width:600px){
+  .cards{grid-template-columns:1fr}
+  .tx-form label{flex-basis:100%}
+  .tx-table, table{font-size:13px}
+  table thead th, table td{padding:6px}
+  .signatures input[type="text"]{width:100%}
+  .pending p input{width:100%}
+}
+
+/* make tables horizontally scrollable on small screens */
+.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
+.table-responsive table{min-width:720px}
+
+/* increase tap targets for buttons */
+.actions button{padding:10px 12px}
+
+
 @media (min-width:900px){
   .container{grid-template-columns: 1fr 420px}
   .funds{grid-column:1/-1}

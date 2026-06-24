@@ -34,6 +34,7 @@
 
     <section class="funds">
       <h2>Funds Summary</h2>
+      <div class="table-responsive">
       <table id="fundsTable">
         <thead>
           <tr>
@@ -57,6 +58,7 @@
           </tr>
         </tfoot>
       </table>
+      </div>
     </section>
 
     <section class="transactions">
@@ -96,6 +98,7 @@
         </div>
       </form>
 
+      <div class="table-responsive">
       <table id="txTable">
         <thead>
           <tr>
@@ -109,12 +112,13 @@
         </thead>
         <tbody></tbody>
       </table>
+      </div>
     </section>
 
     <section class="utilization">
       <h2>Fund Utilization (This Year)</h2>
       <div class="chartwrap">
-        <canvas id="fundChart" width="300" height="300"></canvas>
+        <canvas id="fundChart"></canvas>
       </div>
       <div class="checks">
         <label><input type="checkbox" checked disabled> Events</label>
@@ -137,6 +141,7 @@
 
       <div class="budget">
         <h3>Budget vs Actual (This Year)</h3>
+        <div class="table-responsive">
         <table id="budgetTable">
           <thead>
             <tr>
@@ -156,6 +161,7 @@
             </tr>
           </tfoot>
         </table>
+        </div>
       </div>
     </section>
 
