@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Treasurer Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <h1>TREASURER DASHBOARD</h1>
+  </header>
+
+  <main class="container">
+    <section class="overview cards">
+      <div class="card">
+        <label>Total Balance</label>
+        <div class="value" id="totalBalance">₹ 0.00</div>
+      </div>
+      <div class="card">
+        <label>Total Income (This Year)</label>
+        <div class="value" id="totalIncome">₹ 0.00</div>
+      </div>
+      <div class="card">
+        <label>Total Expenses (This Year)</label>
+        <div class="value" id="totalExpenses">₹ 0.00</div>
+      </div>
+      <div class="card">
+        <label>Available Balance</label>
+        <div class="value" id="availableBalance">₹ 0.00</div>
+      </div>
+    </section>
+
+    <section class="funds">
+      <h2>Funds Summary</h2>
+      <table id="fundsTable">
+        <thead>
+          <tr>
+            <th>Fund Name</th>
+            <th>Opening Balance</th>
+            <th>Additions (+)</th>
+            <th>Utilized (-)</th>
+            <th>Current Balance</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr>
+            <td>TOTAL</td>
+            <td id="totalOpening">₹ 0.00</td>
+            <td id="totalAdditions">₹ 0.00</td>
+            <td id="totalUtilized">₹ 0.00</td>
+            <td id="totalCurrent">₹ 0.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section class="transactions">
+      <h2>Recent Transactions</h2>
+
+      <form id="txForm" class="tx-form">
+        <div class="row">
+          <label>Date <input type="date" id="txDate" required></label>
+          <label>Description <input type="text" id="txDesc" placeholder="Description" required></label>
+        </div>
+        <div class="row">
+          <label>Type
+            <select id="txType">
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </label>
+          <label>Category
+            <select id="txCategory">
+              <option value="Events">Events</option>
+              <option value="Workshops">Workshops</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Outreach">Outreach</option>
+              <option value="Miscellaneous">Others</option>
+            </select>
+          </label>
+          <label>Amount <input type="number" id="txAmount" min="0" step="0.01" required></label>
+          <label>Fund
+            <select id="txFund"></select>
+          </label>
+        </div>
+        <div class="row actions">
+          <button type="submit">Add Transaction</button>
+          <button type="button" id="clearData">Clear All</button>
+          <button type="button" id="exportCSV">Export CSV</button>
+          <button type="button" id="printBtn">Print</button>
+        </div>
+      </form>
+
+      <table id="txTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Amount (₹)</th>
+            <th>Fund</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="utilization">
+      <h2>Fund Utilization (This Year)</h2>
+      <div class="chartwrap">
+        <canvas id="fundChart" width="300" height="300"></canvas>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" checked disabled> Events</label>
+        <label><input type="checkbox" checked disabled> Workshops</label>
+        <label><input type="checkbox" checked disabled> Equipment</label>
+        <label><input type="checkbox" checked disabled> Outreach</label>
+        <label><input type="checkbox" checked disabled> Others</label>
+      </div>
+    </section>
+
+    <section class="pending-budget">
+      <div class="pending">
+        <h3>Pending & Receivables</h3>
+        <p>Amount to Receive: ₹ <input id="pendingAmount" type="number" min="0" step="0.01" value="0.00"></p>
+        <p>From (Source): <input id="pendingSource" type="text" placeholder="Source"></p>
+
+        <h3>Notes</h3>
+        <textarea id="notes" rows="4" placeholder="Notes..."></textarea>
+      </div>
+
+      <div class="budget">
+        <h3>Budget vs Actual (This Year)</h3>
+        <table id="budgetTable">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Budget (₹)</th>
+              <th>Actual (₹)</th>
+              <th>Difference (₹)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <td>TOTAL</td>
+              <td id="budgetTotal">₹ 0.00</td>
+              <td id="actualTotal">₹ 0.00</td>
+              <td id="diffTotal">₹ 0.00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="signatures">
+      <div>Prepared By: <input id="preparedBy" type="text" placeholder="Name"> Date: <input id="preparedDate" type="date"></div>
+      <div>Reviewed By: <input id="reviewedBy" type="text" placeholder="Name"> Date: <input id="reviewedDate" type="date"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+:root{
+  --bg:#fafafa; --card:#fff; --accent:#1f6feb; --muted:#666;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial; margin:0; background:var(--bg); color:#111}
+.hero{background:linear-gradient(90deg,#f7f9ff,#ffffff); padding:18px 20px; text-align:center; border-bottom:1px solid #eee}
+.hero h1{letter-spacing:2px; margin:0; font-size:20px}
+.container{max-width:1100px; margin:18px auto; padding:12px}
+.cards{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px}
+.card{background:var(--card); padding:12px; border-radius:6px; box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.card label{font-size:12px; color:var(--muted)}
+.card .value{font-weight:700; font-size:18px; margin-top:6px}
+
+.funds h2,.transactions h2,.utilization h2{margin:8px 0}
+table{width:100%; border-collapse:collapse; background:#fff; margin-bottom:12px}
+table thead th{background:#f0f4ff; text-align:left; padding:8px; font-weight:600}
+table td, table th{padding:8px; border:1px solid #eee; font-size:14px}
+table tbody tr:nth-child(even){background:#fcfcfc}
+
+.tx-form .row{display:flex; gap:12px; align-items:center; margin-bottom:8px}
+.tx-form label{display:flex; flex-direction:column; font-size:13px}
+.tx-form input[type="text"], .tx-form input[type="number"], .tx-form select, .tx-form input[type="date"]{padding:6px 8px; border:1px solid #ddd; border-radius:4px}
+.actions{display:flex; gap:8px}
+.actions button{padding:8px 10px; border-radius:4px; border:1px solid #ddd; background:#fff; cursor:pointer}
+
+.container{display:grid; grid-template-columns: 1fr; gap:16px}
+.funds, .transactions, .utilization, .pending-budget{background:transparent}
+.chartwrap{max-width:360px}
+.utilization .checks{display:flex; flex-direction:column; gap:6px; margin-top:10px}
+
+.pending-budget{display:grid; grid-template-columns:1fr 360px; gap:16px}
+.pending textarea{width:100%; padding:8px}
+.signatures{display:flex; justify-content:space-between; font-size:14px; margin-top:8px}
+
+/* Improved footer/signature layout and inputs */
+.signatures{display:flex; gap:20px; align-items:center; justify-content:flex-start; font-size:14px; margin-top:18px; flex-wrap:wrap}
+.signatures div{display:flex; gap:8px; align-items:center}
+.signatures input[type="text"]{width:220px; padding:6px; border:1px solid #ccc; border-radius:4px}
+.signatures input[type="date"]{padding:6px; border:1px solid #ccc; border-radius:4px}
+
+/* Pending/receivables inputs styling */
+.pending p{margin:8px 0}
+.pending p input{width:220px; padding:6px; border:1px solid #ccc; border-radius:4px}
+
+@media (max-width:700px){
+  .signatures{justify-content:flex-start}
+  .signatures div{width:100%;}
+  .signatures input[type="text"], .signatures input[type="date"]{width:100%; max-width:420px}
+}
+
+@media (min-width:900px){
+  .container{grid-template-columns: 1fr 420px}
+  .funds{grid-column:1/-1}
+  .transactions{grid-column:1/1}
+  .utilization{grid-column:2/2}
+  .pending-budget{grid-column:1/ -1}
+}
+
+@media (max-width:700px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .pending-budget{grid-template-columns:1fr}
+  .container{padding:10px}
+}
+
+.small-muted{color:var(--muted); font-size:13px}
